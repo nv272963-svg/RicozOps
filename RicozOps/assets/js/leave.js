@@ -343,10 +343,46 @@ leaveForm.addEventListener("submit", async function (e) {
     const reason = document.getElementById("reason").value;
 if (editId !== -1) {
 
-    alert("Update Mode");
+    const token = localStorage.getItem("token");
+
+    const response = await fetch(`${API_URL}/leaves/update/${editId}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+            employee_id,
+            leave_type,
+            start_date,
+            end_date,
+            total_days,
+            reason,
+            status: "Pending"
+        })
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+
+        alert(result.message);
+
+        leaveModal.style.display = "none";
+
+        leaveForm.reset();
+
+        editId = -1;
+
+        fetchLeaves();
+
+    } else {
+
+        alert(result.error);
+
+    }
 
     return;
-
 }
     try {
 
