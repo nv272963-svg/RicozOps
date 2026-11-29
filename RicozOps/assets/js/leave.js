@@ -325,7 +325,8 @@ endDate.addEventListener("change", calculateTotalDays);
 // =========================================
 
 leaveForm.addEventListener("submit", async function (e) {
-
+ console.log("Form Submitted");
+    console.log("editId =", editId);
     e.preventDefault();
 
     
@@ -446,6 +447,10 @@ const response = await fetch(`${API_URL}/leaves/add`, {
 
 function editLeave(id) {
 
+
+    console.log("Edit Clicked:", id);
+
+    
     const leave = leaveData.find(item => item.id == id);
 
     if (!leave) {
