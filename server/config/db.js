@@ -12,11 +12,11 @@ const db = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
 
- /*  ssl: {
+  ssl: {
   ca: fs.readFileSync(path.join(__dirname, "../ca.pem/isrgrootx1.pem")),
   minVersion: "TLSv1.2",
   rejectUnauthorized: true
-}, */
+},
 
   waitForConnections: true,
   connectionLimit: 10,
