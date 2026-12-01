@@ -53,21 +53,51 @@ exports.getNotifications = async (req, res) => {
 
         const [rows] = await db.execute(`
             SELECT
-                n.id,
-                e.full_name,
-                n.title,
-                n.message,
-                n.is_read,
-                n.created_at
-            FROM notifications n
-            LEFT JOIN employees e
-            ON n.employee_id = e.id
-            ORDER BY n.id DESC
+                id,
+                employee_id,
+                title,
+                message,
+                is_read,
+                created_at
+            FROM notifications
+            ORDER BY id DESC
         `);
 
-        return res.json({
+        console.log("Notifications:", rows);
+
+        res.json({
             success: true,
             notifications: rows
+        });
+
+    } catch (err) {
+
+        console.error("ERROR =>", err);
+
+        res.status(500).json({
+            success: false,
+            error: err.message
+        });
+
+    }
+
+
+
+};
+// ================= MARK AS READ =================
+
+exports.markAsRead = async (req, res) => {
+
+    try {
+
+        await db.execute(
+            "UPDATE notifications SET is_read = 1 WHERE id = ?",
+            [req.params.id]
+        );
+
+        res.json({
+            success: true,
+            message: "Notification marked as read"
         });
 
     } catch (err) {
@@ -82,7 +112,6 @@ exports.getNotifications = async (req, res) => {
     }
 
 };
-
 // ================= DELETE =================
 
 exports.deleteNotification = async (req, res) => {

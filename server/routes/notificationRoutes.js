@@ -13,7 +13,9 @@ router.get("/test", (req, res) => {
 router.post("/add", verifyToken, notificationController.addNotification);
 
 router.get("/", verifyToken, notificationController.getNotifications);
+router.put("/read/:id", verifyToken, notificationController.markAsRead);
 
+router.delete("/:id", verifyToken, notificationController.deleteNotification);
 router.delete("/delete/:id", verifyToken, notificationController.deleteNotification);
 
 module.exports = router;
