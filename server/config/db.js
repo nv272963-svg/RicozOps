@@ -5,6 +5,11 @@ require("dotenv").config();
 
 console.log("CERT PATH:", path.join(__dirname, "../ca.pem/isrgrootx1.pem"));
 
+const mysql = require("mysql2/promise");
+const fs = require("fs");
+const path = require("path");
+require("dotenv").config();
+
 const db = mysql.createPool({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT),
@@ -13,10 +18,12 @@ const db = mysql.createPool({
   database: process.env.DB_NAME,
 
   ssl: {
-  ca: fs.readFileSync(path.join(__dirname, "../ca.pem/isrgrootx1.pem")),
-  minVersion: "TLSv1.2",
-  rejectUnauthorized: true
-},
+    ca: fs.readFileSync(
+      path.join(__dirname, "../ca.pem/isrgrootx1.pem")
+    ),
+    minVersion: "TLSv1.2",
+    rejectUnauthorized: true,
+  },
 
   waitForConnections: true,
   connectionLimit: 10,

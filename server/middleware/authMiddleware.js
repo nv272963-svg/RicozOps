@@ -33,7 +33,8 @@ const verifyToken = (req, res, next) => {
 
     } catch (err) {
 
-        console.log("JWT ERROR =>", err);
+        console.log("JWT ERROR =>", err.name);
+console.log("JWT MESSAGE =>", err.message);
 
         return res.status(401).json({
             success: false,
