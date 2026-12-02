@@ -5,11 +5,6 @@ require("dotenv").config();
 
 console.log("CERT PATH:", path.join(__dirname, "../ca.pem/isrgrootx1.pem"));
 
-const mysql = require("mysql2/promise");
-const fs = require("fs");
-const path = require("path");
-require("dotenv").config();
-
 const db = mysql.createPool({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT),
