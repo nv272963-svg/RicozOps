@@ -1,0 +1,12 @@
+@import url("employees.css");
+
+/* Payroll Extra CSS */
+
+#net_salary{
+    background:#f5f5f5;
+    font-weight:600;
+}
+
+#remarks{
+    resize:none;
+}

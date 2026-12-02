@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Payroll | RicozOps</title>
+
+    <link rel="stylesheet"
+          href="assets/css/payroll.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- ===========================
+SIDEBAR START
+=========================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <h2>RicozOps</h2>
+
+        <p>Business Operations</p>
+
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="projects.html">
+                <i class="fa-solid fa-folder"></i>
+                <span>Projects</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="employees.html">
+                <i class="fa-solid fa-users"></i>
+                <span>Employees</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="attendance.html">
+                <i class="fa-solid fa-user-check"></i>
+                <span>Attendance</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="leave.html">
+                <i class="fa-solid fa-calendar-minus"></i>
+                <span>Leave</span>
+            </a>
+        </li>
+
+        <li>
+
+            <a href="tasks.html">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <span>Tasks</span>
+
+            </a>
+
+        </li>
+
+        <!-- Payroll -->
+
+        <li class="active">
+
+            <a href="payroll.html">
+
+                <i class="fa-solid fa-money-check-dollar"></i>
+
+                <span>Payroll</span>
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="reports.html">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <span>Reports</span>
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="notifications.html">
+
+                <i class="fa-solid fa-bell"></i>
+
+                <span>Notifications</span>
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="settings.html">
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>Settings</span>
+
+            </a>
+
+        </li>
+
+    </ul>
+
+    <div class="sidebar-bottom">
+
+        <a href="#">
+
+            <i class="fa-solid fa-circle-question"></i>
+
+            Help Center
+
+        </a>
+
+        <a href="#">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </div>
+
+</aside>
+
+<!-- ===========================
+SIDEBAR END
+=========================== -->
+
+<!-- ===========================
+MAIN CONTENT START
+=========================== -->
+
+<main class="main-content">
+
+<!-- Topbar -->
+
+<div class="topbar">
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            placeholder="Search employee, month, payroll...">
+
+    </div>
+
+    <div class="topbar-right">
+
+        <button
+            id="themeToggle"
+            class="theme-btn">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </button>
+
+        <div class="notification">
+
+            <i class="fa-solid fa-bell"></i>
+
+            <span>3</span>
+
+        </div>
+
+        <div class="profile">
+
+            <img
+                src="assets/images/user1.png"
+                alt="Profile">
+
+            <div>
+
+                <h4>Nitin Varma</h4>
+
+                <small>Administrator</small>
+
+            </div>
+
+            <i class="fa-solid fa-angle-down"></i>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===========================
+PAGE HEADER
+=========================== -->
+
+<div class="page-header">
+
+    <div>
+
+        <h1>Payroll Management</h1>
+
+        <p>
+
+            Manage employee salaries, bonuses,
+            deductions and monthly payroll.
+
+        </p>
+
+    </div>
+
+    <div class="header-buttons">
+
+        <button class="export-btn">
+
+            <i class="fa-solid fa-download"></i>
+
+            Export
+
+        </button>
+
+        <button
+            class="add-btn"
+            id="addPayrollBtn">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Payroll
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ===========================
+PAYROLL STATISTICS
+=========================== -->
+
+<section class="stats-section">
+
+    <div class="stat-card">
+
+        <div class="stat-icon blue">
+
+            <i class="fa-solid fa-money-bill-wave"></i>
+
+        </div>
+
+        <div class="stat-info">
+
+            <h3>Total Payroll</h3>
+
+            <h2 id="totalPayroll">₹0</h2>
+
+            <p>This Month</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon green">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+        </div>
+
+        <div class="stat-info">
+
+            <h3>Paid Salary</h3>
+
+            <h2 id="paidSalary">₹0</h2>
+
+            <p>Successfully Paid</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon orange">
+
+            <i class="fa-solid fa-clock"></i>
+
+        </div>
+
+        <div class="stat-info">
+
+            <h3>Pending Salary</h3>
+
+            <h2 id="pendingSalary">₹0</h2>
+
+            <p>Awaiting Payment</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon purple">
+
+            <i class="fa-solid fa-users"></i>
+
+        </div>
+
+        <div class="stat-info">
+
+            <h3>Employees Paid</h3>
+
+            <h2 id="paidEmployees">0</h2>
+
+            <p>Current Month</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon red">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+        </div>
+
+        <div class="stat-info">
+
+            <h3>Payroll Month</h3>
+
+            <h2 id="currentMonth">
+
+                December
+
+            </h2>
+
+            <p>Current Cycle</p>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================================
+                FILTER BAR
+========================================== -->
+
+<section class="filter-bar">
+
+    <div class="filter-left">
+
+        <input
+            type="text"
+            id="payrollSearch"
+            placeholder="Search employee...">
+
+        <select id="filterMonth">
+
+            <option value="">All Months</option>
+
+            <option>January</option>
+            <option>February</option>
+            <option>March</option>
+            <option>April</option>
+            <option>May</option>
+            <option>June</option>
+            <option>July</option>
+            <option>August</option>
+            <option>September</option>
+            <option>October</option>
+            <option>November</option>
+            <option>December</option>
+
+        </select>
+
+        <select id="filterStatus">
+
+            <option value="">All Status</option>
+
+            <option value="Paid">Paid</option>
+
+            <option value="Pending">Pending</option>
+
+        </select>
+
+    </div>
+
+    <div class="filter-right">
+
+        <button class="excel-btn">
+
+            <i class="fa-solid fa-file-excel"></i>
+
+            Excel
+
+        </button>
+
+        <button class="pdf-btn">
+
+            <i class="fa-solid fa-file-pdf"></i>
+
+            PDF
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+                PAYROLL TABLE SECTION
+========================================== -->
+
+<section class="employee-table-section">
+
+<div class="table-header">
+
+<button
+class="add-btn"
+id="addPayrollBtn2">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Payroll
+
+</button>
+
+<h2>Payroll Management</h2>
+
+<p id="payrollCount">
+
+Showing 0 Payroll Records
+
+</p>
+
+</div>
+
+<!-- ==========================================
+                PAYROLL MODAL
+========================================== -->
+
+<div
+class="employee-modal"
+id="payrollModal">
+
+<div class="modal-content">
+
+<h2 id="modalTitle">
+
+Add Payroll
+
+</h2>
+
+<form id="payrollForm">
+
+<input
+type="hidden"
+id="payroll_db_id">
+
+<!-- Employee -->
+
+<select
+id="employee_id"
+required>
+
+<option value="">
+
+Select Employee
+
+</option>
+
+</select>
+
+<!-- Month -->
+
+<select
+id="payroll_month"
+required>
+
+<option value="">Select Month</option>
+
+<option>January</option>
+<option>February</option>
+<option>March</option>
+<option>April</option>
+<option>May</option>
+<option>June</option>
+<option>July</option>
+<option>August</option>
+<option>September</option>
+<option>October</option>
+<option>November</option>
+<option>December</option>
+
+</select>
+
+<!-- Year -->
+
+<input
+type="number"
+id="payroll_year"
+placeholder="Payroll Year"
+required>
+
+<!-- Basic Salary -->
+
+<input
+type="number"
+id="basic_salary"
+placeholder="Basic Salary"
+required>
+
+<!-- Bonus -->
+
+<input
+type="number"
+id="bonus"
+placeholder="Bonus"
+value="0">
+
+<!-- Deduction -->
+
+<input
+type="number"
+id="deduction"
+placeholder="Deduction"
+value="0">
+
+<!-- Net Salary -->
+
+<input
+type="number"
+id="net_salary"
+placeholder="Net Salary"
+readonly>
+
+<!-- Payment Date -->
+
+<input
+type="date"
+id="payment_date">
+
+<!-- Status -->
+
+<select
+id="payment_status">
+
+<option value="Pending">
+
+Pending
+
+</option>
+
+<option value="Paid">
+
+Paid
+
+</option>
+
+</select>
+
+<!-- Remarks -->
+
+<textarea
+id="remarks"
+rows="4"
+placeholder="Remarks"></textarea>
+
+<div class="modal-buttons">
+
+<button
+type="submit"
+id="savePayrollBtn">
+
+Save Payroll
+
+</button>
+
+<button
+type="button"
+id="closePayrollModal">
+
+Cancel
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+<!-- ==========================================
+                PAYROLL TABLE
+========================================== -->
+
+<div class="table-responsive">
+
+<table class="employee-table">
+
+<thead>
+
+<tr>
+
+<th>Employee ID</th>
+<th>Employee Name</th>
+<th>Month</th>
+<th>Year</th>
+<th>Basic Salary</th>
+<th>Bonus</th>
+<th>Deduction</th>
+<th>Net Salary</th>
+<th>Status</th>
+<th>Payment Date</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="payrollTableBody">
+
+<!-- Dynamic Data -->
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+                ANALYTICS SECTION
+========================================== -->
+
+<section class="analytics-section">
+
+<div class="chart-card">
+
+<h2>
+
+Monthly Payroll
+
+</h2>
+
+<canvas id="payrollChart"></canvas>
+
+</div>
+
+<div class="chart-card">
+
+<h2>
+
+Payment Status
+
+</h2>
+
+<canvas id="statusChart"></canvas>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+                PAYROLL SUMMARY
+========================================== -->
+
+<section class="bottom-section">
+
+<div class="birthday-card">
+
+<h2>
+
+<i class="fa-solid fa-wallet"></i>
+
+Payroll Summary
+
+</h2>
+
+<ul>
+
+<li>
+
+<div>
+
+<strong>Total Payroll</strong>
+
+<p id="summaryPayroll">
+
+₹0
+
+</p>
+
+</div>
+
+</li>
+
+<li>
+
+<div>
+
+<strong>Total Bonus</strong>
+
+<p id="summaryBonus">
+
+₹0
+
+</p>
+
+</div>
+
+</li>
+
+<li>
+
+<div>
+
+<strong>Total Deduction</strong>
+
+<p id="summaryDeduction">
+
+₹0
+
+</p>
+
+</div>
+
+</li>
+
+<li>
+
+<div>
+
+<strong>Net Salary Paid</strong>
+
+<p id="summaryNetSalary">
+
+₹0
+
+</p>
+
+</div>
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="performer-card">
+
+<h2>
+
+<i class="fa-solid fa-medal"></i>
+
+Highest Salary
+
+</h2>
+
+<div class="performer">
+
+<img src="assets/images/user1.png">
+
+<div>
+
+<h4 id="highestEmployee">
+
+No Data
+
+</h4>
+
+<small>
+
+Top Paid Employee
+
+</small>
+
+</div>
+
+<span id="highestSalary">
+
+₹0
+
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+                PAGINATION
+========================================== -->
+
+<div class="pagination">
+
+<button>
+
+<i class="fa-solid fa-angle-left"></i>
+
+</button>
+
+<button class="active">
+
+1
+
+</button>
+
+<button>
+
+2
+
+</button>
+
+<button>
+
+3
+
+</button>
+
+<button>
+
+<i class="fa-solid fa-angle-right"></i>
+
+</button>
+
+</div>
+
+<!-- ==========================================
+                FOOTER
+========================================== -->
+
+<footer class="footer">
+
+<p>
+
+© 2026 RicozOps |
+Payroll Management System
+
+</p>
+
+<p>
+
+Version 2.0 |
+Designed by Nitin Varma
+
+</p>
+
+</footer>
+
+</main>
+
+</div>
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Payroll JS -->
+
+<script src="assets/js/payroll.js"></script>
+
+</body>
+
+</html>

@@ -67,7 +67,13 @@ async function loadNotifications() {
 
     try {
 
-        const response = await fetch(`${API_URL}/notifications`);
+        const token = localStorage.getItem("token");
+console.log("TOKEN =>", token);
+const response = await fetch(`${API_URL}/notifications`, {
+    headers: {
+        "Authorization": `Bearer ${token}`
+    }
+});
 
         const result = await response.json();
 
@@ -322,11 +328,14 @@ async function markAllRead() {
 
             if (notification.is_read == 0) {
 
-                await fetch(`${API_URL}/notifications/read/${notification.id}`, {
+              const token = localStorage.getItem("token");
 
-                    method: "PUT"
-
-                });
+await fetch(`${API_URL}/notifications/read/${notification.id}`, {
+    method: "PUT",
+    headers: {
+        "Authorization": `Bearer ${token}`
+    }
+});
 
             }
 
@@ -357,11 +366,14 @@ async function clearAllNotifications() {
 
         for (const notification of notifications) {
 
-            await fetch(`${API_URL}/notifications/${notification.id}`, {
+           const token = localStorage.getItem("token");
 
-                method: "DELETE"
-
-            });
+await fetch(`${API_URL}/notifications/${notification.id}`, {
+    method: "DELETE",
+    headers: {
+        "Authorization": `Bearer ${token}`
+    }
+});
 
         }
 

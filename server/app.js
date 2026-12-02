@@ -21,6 +21,7 @@ const attendanceRoutes = require("./routes/attendanceRoutes");
 const leaveRoutes = require("./routes/leaveRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const settingsRoutes = require("./routes/settingsRoutes");
+const payrollRoutes = require("./routes/payrollRoutes");
 
 // Register Routes
 app.use("/api/partners", partnerRoutes);
@@ -33,6 +34,7 @@ app.use("/api/tasks", taskRoutes);
 app.use("/api/attendance", attendanceRoutes);
 app.use("/api/leaves", leaveRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/payroll", payrollRoutes);
 console.log("✅ Settings Routes Registered");
 app.use("/api/settings", (req, res, next) => {
     console.log("Settings Route Hit:", req.method, req.originalUrl);

@@ -31,7 +31,8 @@ window.dashboardData = null;
 async function loadDashboard() {
 
     try {
-
+console.log("TOKEN =", token);
+console.log("AUTH HEADER =", "Bearer " + token);
        const response = await fetch(
 `${API_URL}/dashboard/stats`,
             {
@@ -40,9 +41,10 @@ async function loadDashboard() {
                 }
             }
         );
-
+console.log("Response Status:", response.status);
         const result = await response.json();
-
+        console.log("Dashboard API:", result);
+console.log("Dashboard API Response:", result);
         if (!result.success) return;
 
         window.dashboardData = result.dashboard;
